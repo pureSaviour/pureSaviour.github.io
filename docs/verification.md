@@ -69,3 +69,11 @@
 - 直接输入 bin、bin/、./bin、~ 或目录绝对路径均报错且不改变当前位置；目录及非目录参数错误不会改变工作目录。
 - 浏览器实际验证 `ls`、`bin` 报目录错误、`cd bi` 的 Tab 补全、`cd bin/`、`ls` 与 `./font bold italic`。提示符为 `~/bin`，终端和顶部代码样式同步，控制台无警告或错误。
 - 本轮截图：`docs/qa/home-bin-filesystem.jpg`（本地预览）。
+
+## 2026-11-27：项目栏目
+
+- 本地预览：导航“项目”锚点跳到项目栏目；封面加载（1280 × 800 WebP），最后提交时间从 GitHub 公开 API 读取并显示为 `2026-11-27 21:23`。
+- 1280px 桌面与 375px 手机视口无横向溢出；手机下封面、文字与四项元数据纵向排列，仓库链接不折行。
+- `projects/web-wind-tunnel/` 演示可打开，WebGL 画布与模型正常加载，无错误提示。
+- 隐私政策补充 GitHub API 请求与演示的 localStorage 用途；浏览器控制台无错误。
+- `node tests/terminal.test.cjs`：11 组通过；`node --check projects.js` 通过。

@@ -1,0 +1,102 @@
+/* 侧栏：浅色、贴边、细线分隔，参考桌面工程软件的属性面板 */
+:root {
+  --side-w: 292px;
+  --paper: #f3f2ee;
+  --paper-2: #e8e6e0;
+  --rule: #d4d0c6;
+  --ink: #1f1f1d;
+  --ink-2: #5b5a55;
+  --ink-3: #8a877f;
+  --field: #ffffff;
+  --field-rule: #c3bfb4;
+  --focus: #2d5b86;
+  --view-bg: #1c1e22;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; overflow: hidden; background: var(--view-bg);
+  font: 12px/1.5 -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; color: var(--ink); }
+
+/* ---------- 侧栏 ---------- */
+#panel { position: fixed; top: 0; left: 0; bottom: 0; width: var(--side-w); overflow-y: auto; overflow-x: hidden;
+  background: var(--paper); border-right: 1px solid #000; scrollbar-width: thin; scrollbar-color: var(--rule) transparent; }
+.brand { padding: 14px 14px 12px; border-bottom: 1px solid var(--rule); }
+.brand h1 { margin: 0; font-size: 16px; font-weight: 700; letter-spacing: .02em; }
+.brand p { margin: 2px 0 0; color: var(--ink-3); font-size: 11.5px; }
+
+.group { border-bottom: 1px solid var(--rule); }
+.group > summary { list-style: none; cursor: pointer; user-select: none; padding: 7px 14px; font-weight: 600;
+  background: var(--paper-2); display: flex; align-items: center; gap: 7px; }
+.group > summary::-webkit-details-marker { display: none; }
+.group > summary::before { content: ""; width: 0; height: 0; border-left: 4px solid var(--ink-2);
+  border-top: 4px solid transparent; border-bottom: 4px solid transparent; transition: transform .12s; }
+.group[open] > summary::before { transform: rotate(90deg); }
+.group > summary:hover { background: #e1ded6; }
+.group .body { padding: 6px 14px 10px; }
+.group h3 { margin: 10px 0 3px; font-size: 11px; font-weight: 600; color: var(--ink-3); }
+.group h3:first-child { margin-top: 4px; }
+
+.row { display: grid; grid-template-columns: 1fr 124px; align-items: center; gap: 8px; min-height: 26px; }
+.row > span { color: var(--ink-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.row > span i { font-style: normal; color: var(--ink-3); font-size: 11px; }
+.row:has(input[type=range]) { grid-template-columns: 1fr 92px 36px; }
+.row > input[type=checkbox] { justify-self: end; }
+.row.pair { grid-template-columns: auto 1fr 1fr; }
+.row .val { font: 11px/1 ui-monospace, Consolas, monospace; color: var(--ink-2); text-align: right; font-variant-numeric: tabular-nums; }
+
+input[type=number], select { width: 100%; height: 22px; padding: 0 5px; font: inherit; color: var(--ink);
+  background: var(--field); border: 1px solid var(--field-rule); border-radius: 2px; }
+input[type=number] { font-variant-numeric: tabular-nums; }
+input[type=number]:focus, select:focus { outline: none; border-color: var(--focus); box-shadow: 0 0 0 1px var(--focus); }
+
+input[type=range] { -webkit-appearance: none; appearance: none; width: 100%; height: 16px; background: transparent; margin: 0; }
+input[type=range]::-webkit-slider-runnable-track { height: 2px; background: #b9b5aa; }
+input[type=range]::-moz-range-track { height: 2px; background: #b9b5aa; }
+input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 9px; height: 13px; margin-top: -5.5px;
+  background: var(--field); border: 1px solid #6f6c64; border-radius: 1px; }
+input[type=range]::-moz-range-thumb { width: 8px; height: 12px; background: var(--field); border: 1px solid #6f6c64; border-radius: 1px; }
+input[type=range]:hover::-webkit-slider-thumb { border-color: var(--ink); }
+input[type=range]:focus { outline: none; }
+input[type=range]:focus::-webkit-slider-thumb { border-color: var(--focus); }
+input[type=checkbox] { accent-color: var(--focus); margin: 0 3px 0 0; vertical-align: -2px; }
+
+.checks { display: flex; flex-wrap: wrap; gap: 2px 14px; min-height: 24px; align-items: center; color: var(--ink-2); }
+.checks label, .inline { white-space: nowrap; cursor: pointer; color: var(--ink-2); }
+.btns { display: flex; flex-wrap: wrap; gap: 5px; margin: 4px 0 6px; }
+button, .btn { height: 24px; padding: 0 10px; font: inherit; color: var(--ink); background: var(--field);
+  border: 1px solid var(--field-rule); border-radius: 2px; cursor: pointer; display: inline-flex; align-items: center; }
+button:hover, .btn:hover { background: #faf9f6; border-color: #8f8b80; }
+button:active, .btn:active { background: var(--paper-2); }
+
+.note { margin: 4px 0 2px; color: var(--ink-3); font-size: 11.5px; line-height: 1.45; }
+.stats { margin-top: 6px; padding-top: 6px; border-top: 1px dashed var(--rule); white-space: pre; overflow-x: auto;
+  font: 11px/1.55 ui-monospace, Consolas, monospace; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.stats .warn { color: #9a4a00; }
+footer { padding: 10px 14px 14px; color: var(--ink-3); font-size: 11px; }
+
+.field-only { display: none; }
+body.field .field-only { display: block; }
+
+/* ---------- 视图区 ---------- */
+#viewport { position: fixed; top: 0; right: 0; bottom: 0; left: var(--side-w); }
+#viewport canvas { display: block; }
+#fps { position: absolute; top: 8px; right: 10px; font: 11px/1.4 ui-monospace, Consolas, monospace; color: #9da3ad;
+  text-align: right; white-space: pre; pointer-events: none; font-variant-numeric: tabular-nums; }
+#legend { position: absolute; right: 12px; bottom: 12px; width: 270px; padding: 6px 8px 5px;
+  background: var(--paper); color: var(--ink); border: 1px solid #000; border-radius: 2px; }
+#legendTitle { font-size: 11.5px; margin-bottom: 4px; }
+#legendCanvas { display: block; width: 100%; height: 10px; border: 1px solid #555; }
+.legend-labels { display: flex; justify-content: space-between; margin-top: 2px;
+  font: 10.5px ui-monospace, Consolas, monospace; color: var(--ink-2); }
+#busy { position: absolute; top: 8px; left: 50%; transform: translateX(-50%); padding: 3px 10px;
+  background: var(--paper); color: var(--ink); border: 1px solid #000; border-radius: 2px; }
+#probe { position: fixed; z-index: 5; pointer-events: none; padding: 4px 7px; background: var(--paper); color: var(--ink);
+  border: 1px solid #000; border-radius: 2px; white-space: pre; font: 11px/1.45 ui-monospace, Consolas, monospace; }
+#error { position: fixed; top: 30%; left: calc(50% + var(--side-w) / 2); transform: translate(-50%, -50%); z-index: 10;
+  max-width: 480px; padding: 10px 14px; background: var(--paper); color: var(--ink); white-space: pre-wrap;
+  border: 1px solid #000; border-left: 4px solid #b3261e; border-radius: 2px; }
+
+@media (max-width: 760px) {
+  :root { --side-w: 0px; }
+  #panel { width: 100%; height: 46%; top: auto; border-right: 0; border-top: 1px solid #000; }
+  #viewport { bottom: 46%; }
+}

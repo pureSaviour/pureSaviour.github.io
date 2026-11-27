@@ -26,7 +26,7 @@
       <main class="policy" id="main">
         <p class="eyebrow" aria-hidden="true"><span class="comment">//</span> privacy</p>
         <h1>隐私政策<span class="accent" aria-hidden="true">.</span></h1>
-        <p class="policy-date">生效及更新日期：<time datetime="2026-10-10">2026 年 10 月 10 日</time></p>
+        <p class="policy-date">生效日期：<time datetime="2026-10-10">2026 年 10 月 10 日</time>；更新日期：<time datetime="2026-11-27">2026 年 11 月 27 日</time></p>
         <p>本政策适用于 Knight 的个人主页（<a href="https://puresaviour.github.io/">puresaviour.github.io</a>），说明当前网站如何处理访问信息。</p>
 
         <section aria-labelledby="site-data">
@@ -34,12 +34,15 @@
           <p>本站用于展示个人介绍与相关链接，不设账号注册、登录、评论或信息提交表单，也不部署访问统计、广告、追踪脚本或第三方嵌入内容。站主不通过这些功能收集访客的个人信息。</p>
           <p>页面所需的字体、样式和图标均由本站提供，不调用外部字体服务。</p>
           <p>模拟终端由本站的 JavaScript 在浏览器中运行。命令输入只用于操作页面内的虚拟目录，不提交到服务器，不调用真实系统命令；终端不会读取访客设备的文件。</p>
+          <p>首页“项目”栏目显示各项目仓库的最后提交时间。为此，打开首页时你的浏览器会直接向 GitHub 的公开接口（api.github.com）请求对应仓库的最新提交信息。请求不携带 Cookie 或登录信息，也不发送来源页面信息；GitHub 会收到发起网络请求所必需的信息（如 IP 地址与浏览器标识），并按其隐私声明处理。</p>
+          <p>项目演示页面（如 projects/ 下的演示）同样由本站提供，在你的浏览器中本地运行，不上传你导入的模型文件或参数。</p>
         </section>
 
         <section aria-labelledby="storage">
           <h2 id="storage">Cookie 与浏览器存储</h2>
           <p>本站页面不主动设置 Cookie，也不使用 localStorage、sessionStorage 或其他脚本存储来识别或追踪访客。浏览器可能为了正常加载页面而缓存静态文件；你可以通过浏览器设置清除缓存。</p>
-          <p>模拟终端的输入历史、当前目录和字体选择仅保存在当前页面的内存中，刷新或关闭页面后即清空。本站不会上传或持久保存这些记录。</p>
+          <p>唯一的例外是项目演示“绕流小风洞”：它在浏览器的 localStorage 中记住控制面板各栏目的展开或收起状态（以 <code>rlfd.open.</code> 开头的几个键，取值只有 0 或 1），便于下次打开时保持布局。这些值不包含个人信息，只保存在你的设备上，可通过清除本站的网站数据删除。</p>
+          <p>模拟终端的输入历史、当前目录和字体选择，以及从 GitHub 读取的最后提交时间，仅保存在当前页面的内存中，刷新或关闭页面后即清空。本站不会上传或持久保存这些记录。</p>
         </section>
 
         <section aria-labelledby="hosting">

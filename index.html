@@ -17,6 +17,7 @@
     <link rel="stylesheet" href="./style.css">
     <script src="./bin/commands.js" defer></script>
     <script src="./terminal.js" defer></script>
+    <script src="./projects.js" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#main">跳到正文</a>
@@ -25,6 +26,7 @@
         <a class="wordmark" href="./" aria-label="Knight 首页">knight<span aria-hidden="true">.</span></a>
         <nav aria-label="主导航">
           <a href="#about">关于</a>
+          <a href="#projects">项目</a>
           <a href="https://github.com/pureSaviour">GitHub <span aria-hidden="true">↗</span></a>
         </nav>
       </header>
@@ -38,7 +40,7 @@
             <div class="hello-row"><code><span class="code-function">print</span><span class="code-punctuation">(</span><span class="code-string">"Hello World!"</span><span class="code-punctuation">)</span></code></div>
           </div>
           <h1 id="intro-title">Knight<span class="accent" aria-hidden="true">.</span></h1>
-          <!-- 在这里修改个人简介。项目、笔记有真实内容后，再添加对应栏目。 -->
+          <!-- 在这里修改个人简介。笔记有真实内容后，再添加对应栏目。 -->
           <p class="description">记录学习、实践与思考。</p>
           <p class="signature" aria-hidden="true"><span class="accent">&gt;</span> stay curious<span class="cursor">_</span></p>
         </section>
@@ -56,6 +58,30 @@
             </form>
           </div>
           <noscript><p>JavaScript is required for the shell.</p></noscript>
+        </section>
+
+        <section class="projects" id="projects" aria-labelledby="projects-title">
+          <div class="section-heading">
+            <h2 id="projects-title">项目</h2>
+            <span class="section-note" aria-hidden="true">projects</span>
+          </div>
+          <!-- 每个项目一个 article。演示放在 projects/<仓库名>/，封面放在 assets/projects/。
+               “最后提交”由 projects.js 在访客浏览器中向 GitHub 公开 API 读取。 -->
+          <article class="project">
+            <a class="project-cover" href="./projects/web-wind-tunnel/" tabindex="-1" aria-hidden="true">
+              <img src="./assets/projects/web-wind-tunnel.webp" alt="" width="1280" height="800" loading="lazy" decoding="async">
+            </a>
+            <div class="project-body">
+              <h3 class="project-title"><a href="./projects/web-wind-tunnel/">绕流小风洞<span class="project-arrow" aria-hidden="true">→</span></a></h3>
+              <p class="project-summary">浏览器里的三维外流绕流演示。GPU 格子玻尔兹曼求解器给出速度、压力、密度和涡量；不看流场时用势流近似画出流线。可导入自己的模型。</p>
+              <dl class="project-meta">
+                <div><dt>作者</dt><dd>Knight</dd></div>
+                <div><dt>时间</dt><dd><time datetime="2026-11-27">2026-11-27</time></dd></div>
+                <div><dt>仓库</dt><dd><a href="https://github.com/pureSaviour/web-wind-tunnel">pureSaviour/web-wind-tunnel <span aria-hidden="true">↗</span></a></dd></div>
+                <div><dt>最后提交</dt><dd><time data-last-commit="pureSaviour/web-wind-tunnel">—</time></dd></div>
+              </dl>
+            </div>
+          </article>
         </section>
 
         <section class="elsewhere" aria-labelledby="elsewhere-title">

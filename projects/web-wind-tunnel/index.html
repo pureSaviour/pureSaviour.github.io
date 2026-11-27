@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>绕流小风洞</title>
+<link rel="stylesheet" href="css/style.css" />
+<script type="importmap">
+{
+  "imports": {
+    "three": "./lib/three/build/three.module.js",
+    "three/addons/": "./lib/three/jsm/"
+  }
+}
+</script>
+</head>
+<body>
+<aside id="panel">
+  <header class="brand">
+    <h1>绕流小风洞</h1>
+    <p>一个物体，一股来流：三维外流绕流演示</p>
+  </header>
+
+  <details class="group" data-key="view" open>
+    <summary>显示</summary>
+    <div class="body">
+      <label class="row"><span>查看内容</span>
+        <select id="viewMode">
+          <option value="preview" selected>流线预览（近似模型）</option>
+          <optgroup label="流场（GPU 求解）">
+            <option value="speed">速度大小 |U|</option>
+            <option value="ux">速度分量 Ux</option>
+            <option value="uy">速度分量 Uy</option>
+            <option value="uz">速度分量 Uz</option>
+            <option value="pressure">压力（表压）p</option>
+            <option value="density">密度 ρ</option>
+            <option value="vorticity">涡量大小 |ω|</option>
+            <option value="qcrit">Q 准则</option>
+          </optgroup>
+        </select>
+      </label>
+      <p id="modeHint" class="note"></p>
+
+      <div class="field-only">
+        <h3>切片</h3>
+        <div class="checks">
+          <label><input type="checkbox" id="sliceXY" checked /> XY</label>
+          <label><input type="checkbox" id="sliceXZ" /> XZ</label>
+          <label><input type="checkbox" id="sliceYZ" /> YZ</label>
+        </div>
+        <label class="row"><span>XY 位置 z</span><input type="range" id="posXY" min="0" max="1" step="0.005" value="0.5" /></label>
+        <label class="row"><span>XZ 位置 y</span><input type="range" id="posXZ" min="0" max="1" step="0.005" value="0.5" /></label>
+        <label class="row"><span>YZ 位置 x</span><input type="range" id="posYZ" min="0" max="1" step="0.005" value="0.45" /></label>
+        <label class="row"><span>不透明度</span><input type="range" id="sliceOpacity" min="0.1" max="1" step="0.05" value="0.92" /></label>
+
+        <h3>体渲染</h3>
+        <div class="checks">
+          <label><input type="checkbox" id="volumeOn" /> 开启</label>
+        </div>
+        <label class="row"><span>突出</span>
+          <select id="volumeMode">
+            <option value="high">高值</option>
+            <option value="low">低值</option>
+            <option value="both">两端</option>
+          </select>
+        </label>
+        <label class="row"><span>强度</span><input type="range" id="volumeDensity" min="0.1" max="4" step="0.1" value="1.2" /></label>
+      </div>
+
+      <h3>粒子与场景</h3>
+      <div class="checks">
+        <label><input type="checkbox" id="particlesOn" checked /> 示踪粒子</label>
+        <label><input type="checkbox" id="modelOn" checked /> 模型</label>
+        <label><input type="checkbox" id="voxelOn" /> 体素</label>
+        <label><input type="checkbox" id="boxOn" checked /> 计算域</label>
+      </div>
+      <label class="row"><span>粒子数量</span><input type="range" id="particleCount" min="500" max="20000" step="500" value="4500" /></label>
+      <label class="row"><span>拖尾长度</span><input type="range" id="trailLen" min="4" max="48" step="1" value="20" /></label>
+      <label class="row"><span>动画速度</span><input type="range" id="animSpeed" min="0.1" max="3" step="0.05" value="1" /></label>
+
+      <h3>色标</h3>
+      <label class="row"><span>色表</span>
+        <select id="colormap">
+          <option value="turbo">Turbo</option>
+          <option value="viridis">Viridis</option>
+          <option value="inferno">Inferno</option>
+          <option value="coolwarm">Cool-Warm</option>
+        </select>
+      </label>
+      <div class="row pair">
+        <label class="inline"><input type="checkbox" id="autoRange" checked /> 自动</label>
+        <input type="number" id="rangeMin" step="any" placeholder="最小" />
+        <input type="number" id="rangeMax" step="any" placeholder="最大" />
+      </div>
+    </div>
+  </details>
+
+  <details class="group" data-key="flow" open>
+    <summary>来流</summary>
+    <div class="body">
+      <label class="row"><span>流体</span>
+        <select id="fluid">
+          <option value="air" selected>空气 20°C</option>
+          <option value="water">水 20°C</option>
+          <option value="custom">自定义</option>
+        </select>
+      </label>
+      <label class="row"><span>速度 U∞ <i>m/s</i></span><input type="number" id="uInf" value="5" step="0.1" min="0.001" /></label>
+      <label class="row"><span>密度 ρ∞ <i>kg/m³</i></span><input type="number" id="rhoInf" value="1.204" step="any" min="0.001" /></label>
+      <label class="row"><span>运动粘度 ν <i>m²/s</i></span><input type="number" id="nu" value="1.516e-5" step="any" min="1e-9" /></label>
+      <label class="row"><span>声速 c <i>m/s</i></span><input type="number" id="cSound" value="343" step="any" min="1" /></label>
+      <label class="row"><span>俯仰角 <i>°</i></span><input type="number" id="flowPitch" value="0" step="1" min="-30" max="30" /></label>
+      <label class="row"><span>偏航角 <i>°</i></span><input type="number" id="flowYaw" value="0" step="1" min="-60" max="60" /></label>
+      <label class="row"><span>地面（无滑移）</span><input type="checkbox" id="ground" /></label>
+    </div>
+  </details>
+
+  <details class="group" data-key="model" open>
+    <summary>模型</summary>
+    <div class="body">
+      <div class="btns">
+        <button id="btnPreset">奶娃</button>
+        <button id="btnSphere">圆球</button>
+        <label class="btn">导入文件…<input type="file" id="fileInput" accept=".glb,.gltf,.obj,.stl" hidden /></label>
+      </div>
+      <label class="row"><span>导入时 Z 轴朝上</span><input type="checkbox" id="zUp" /></label>
+      <label class="row"><span>模型高度 H <i>m</i></span><input type="number" id="modelH" value="1.0" step="0.05" min="0.001" /></label>
+      <label class="row"><span>占域高比例</span><input type="range" id="modelFrac" min="0.25" max="0.6" step="0.01" value="0.45" /></label>
+      <label class="row"><span>转角 <i>°</i></span><input type="range" id="modelRot" min="-180" max="180" step="1" value="0" /></label>
+      <p class="note" id="modelInfo"></p>
+    </div>
+  </details>
+
+  <details class="group" data-key="solver" open>
+    <summary>求解器</summary>
+    <div class="body">
+      <label class="row"><span>网格</span>
+        <select id="resolution">
+          <option value="96">96 × 48 × 48</option>
+          <option value="128" selected>128 × 64 × 64</option>
+          <option value="160">160 × 80 × 80</option>
+          <option value="192">192 × 96 × 96</option>
+        </select>
+      </label>
+      <label class="row"><span>每帧步数</span><input type="range" id="stepsPerFrame" min="1" max="60" step="1" value="16" /></label>
+      <label class="row"><span>Smagorinsky Cs</span><input type="number" id="cSmag" value="0.16" step="0.01" min="0" max="0.4" /></label>
+      <div class="btns">
+        <button id="btnPause">暂停</button>
+        <button id="btnReset">重置流场</button>
+      </div>
+      <div id="stats" class="stats"></div>
+    </div>
+  </details>
+
+  <footer>左键旋转 · 右键平移 · 滚轮缩放 · 双击复位</footer>
+</aside>
+
+<main id="viewport">
+  <div id="fps">— fps</div>
+  <div id="legend" hidden>
+    <div id="legendTitle"></div>
+    <canvas id="legendCanvas" width="256" height="12"></canvas>
+    <div class="legend-labels"><span id="legendMin"></span><span id="legendMid"></span><span id="legendMax"></span></div>
+  </div>
+  <div id="busy" hidden></div>
+</main>
+<div id="probe" hidden></div>
+<div id="error" hidden></div>
+
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

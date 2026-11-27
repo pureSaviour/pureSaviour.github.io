@@ -4,7 +4,7 @@ Knight 的个人主页：记录学习、实践与思考。
 
 [访问主页](https://puresaviour.github.io/) · [隐私政策](https://puresaviour.github.io/privacy.html)
 
-HTML + CSS + 原生 JavaScript，无依赖、无构建步骤。项目和笔记有真实素材后再添加。
+HTML + CSS + 原生 JavaScript，无依赖、无构建步骤。笔记有真实素材后再添加。
 
 ## 本地预览
 
@@ -24,7 +24,21 @@ python -m http.server 4173 --bind 127.0.0.1
 - `bin/commands.js`：虚拟目录、命令处理与补全；在 `FILES` 中维护虚拟文件。
 - `terminal.js`：终端展示、输入与键盘交互。
 - `assets/favicon.svg`：浏览器标签图标。
+- `projects.js`：项目栏目的“最后提交”时间，在访客浏览器中向 GitHub 公开 API 读取，只存于页面内存。
 - `docs/design-brief.md`：已确认的设计约定。
+
+## 项目
+
+首页“项目”栏目每个项目一个 `<article class="project">`，写明封面、标题、简介、作者、时间和仓库地址；“最后提交”由 `projects.js` 填入，禁用 JavaScript 时显示“—”。
+
+- 演示放在 `projects/<仓库名>/`，封面放在 `assets/projects/<仓库名>.webp`（16:10）。
+- `projects/web-wind-tunnel/` 是 [web-wind-tunnel](https://github.com/pureSaviour/web-wind-tunnel) 仓库的发布副本，**不要在这里直接修改**。在源仓库提交后，用源仓库已提交的文件覆盖这里：
+
+  ```sh
+  git -C <web-wind-tunnel 路径> archive HEAD index.html css js lib | tar -x -C projects/web-wind-tunnel
+  ```
+
+  确认 `git status` 只有预期的改动后提交并推送。
 
 ## 模拟终端
 
